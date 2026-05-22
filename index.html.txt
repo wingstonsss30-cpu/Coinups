@@ -1,0 +1,121 @@
+!DOCTYPE html
+html lang=ru
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titlePenguin Cointitle
+    script src=httpstelegram.orgjstelegram-web-app.jsscript
+    link rel=stylesheet href=style.css
+head
+body
+    !-- Главный экран --
+    div id=main-screen class=screen
+        div class=header
+            div class=logoPENGUIN COINdiv
+            div class=balanceБаланс span id=balance0.08span TONdiv
+            button id=btn-deposit class=top-btn+ Пополнитьbutton
+            button id=btn-withdraw class=top-btn withdraw-btn− Вывестиbutton
+        div
+
+        div class=game-cards
+            div class=card coin-card
+                h2Fliph2
+                img src=coin.png alt=Монета
+                button class=card-btn onclick=showGamesScreen()Игратьbutton
+            div
+            div class=card crash-card
+                h2Penguin Crashh2
+                img src=penguin.png alt=Пингвин
+                button class=card-btn onclick=showGamesScreen('crash')Игратьbutton
+            div
+        div
+
+        div class=bottom-nav
+            button id=btn-profile onclick=showProfileScreen()Профильbutton
+            buttonЛидербордbutton
+            button id=btn-games class=activeИгрыbutton
+        div
+    div
+
+    !-- Экран профиля --
+    div id=profile-screen class=screen hidden
+        h2Мой пингвинh2
+        pБаланс span id=profile-balance0.08span TONp
+        pID пользователя span id=user-idLoading...spanp
+        button onclick=goBack()Назадbutton
+    div
+
+    !-- Экран игр (вкладки) --
+    div id=games-screen class=screen hidden
+        div class=tabs
+            button class=tab-btn active data-tab=coin onclick=switchTab('coin')Flip (ОрёлРешка)button
+            button class=tab-btn data-tab=crash onclick=switchTab('crash')Penguin Crashbutton
+        div
+
+        !-- Вкладка Coin --
+        div id=coin-tab class=tab-content active
+            div class=coin-area
+                div id=coin class=coin
+                    div class=side frontОРЁЛdiv
+            div class=side backРЕШКАdiv
+                div
+                p id=result class=resultВыберите сторону и сделайте ставкуp
+            div
+
+            div class=choice-section
+                h3Выберите сторонуh3
+                div class=choice-buttons
+            button id=heads class=choice-btnОрёлbutton
+            button id=tails class=choice-btnРешкаbutton
+                div
+            div
+
+            div class=bet-section
+                h3Ваша ставкаh3
+                div class=bet-controls
+            button id=decrease-bet-button
+            input type=number id=bet-amount value=10 min=1
+            button id=increase-bet+button
+                div
+                button id=set-bet class=set-bet-btnУстановить ставкуbutton
+            div
+
+            button id=toss-btn class=toss-btn disabledПодбросить монеткуbutton
+        div
+
+        !-- Вкладка Crash --
+        div id=crash-tab class=tab-content
+            div class=crash-container
+                div id=crash-chart
+            div id=multiplierx1.00div
+                div
+                div id=penguin-area
+            img id=penguin src=penguin.png alt=Пингвин
+            div id=ice-blocksdiv
+                div
+                button id=crash-start class=crash-btnПрыжок!button
+            div
+        div
+    div
+
+    !-- Модальное окно вывода --
+    div id=withdraw-modal class=modal hidden
+        div class=modal-content
+            h3Вывод средствh3
+            pМинимальный вывод 2 TON или $10p
+            select id=withdraw-currency
+                option value=TONTONoption
+                option value=USDUSDoption
+            select
+            input type=number id=withdraw-amount placeholder=Сумма min=1
+            div id=withdraw-error class=error-messagediv
+            div class=modal-buttons
+                button id=confirm-withdrawПодтвердить выводbutton
+                button id=close-modalОтменаbutton
+            div
+        div
+    div
+
+    script src=script.jsscript
+body
+html
